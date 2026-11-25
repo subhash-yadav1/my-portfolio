@@ -1,3 +1,4 @@
-   sitemap:    https://subhash-yadav1.github.io/my-portfolio/sitemap.xml
-   
-   Domain name: subhashyadav1.com.np
+User-agent: *
+Allow: /
+
+Sitemap: https://www.subhashyadav1.com.np/sitemap.xml
