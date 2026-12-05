@@ -1,0 +1,26 @@
+{
+  "name": "Subhash Yadav",
+  "title": "Video Editor & Post-Production Specialist",
+  "supportingPositioning": [
+    "Visual Storyteller",
+    "Digital Media Producer",
+    "Documentary & News Editor"
+  ],
+  "intro": "I'm Subhash Yadav, a video editor and post-production specialist focused on transforming raw footage into compelling visual stories.",
+  "about": "With 3–4 years of professional video editing experience and a background in media, I approach each edit by listening for the story inside the footage. I’m interested in documentary and news narratives, where clarity, context and a strong human perspective matter.",
+  "experienceSummary": "3–4 years of professional video editing experience, with work in media.",
+  "profileImage": "/images/subhash%20final.jpg",
+  "cvLink": "/images/my-cv.pdf",
+  "location": "Nepal",
+  "contactEmail": "subahsh28736@gmail.com",
+  "education": [
+    {
+      "qualification": "+2 in Computer Science",
+      "status": "Completed"
+    },
+    {
+      "qualification": "Bachelor’s degree in Mass Communication and Journalism",
+      "status": "In progress"
+    }
+  ]
+}

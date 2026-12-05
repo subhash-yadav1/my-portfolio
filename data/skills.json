@@ -1,0 +1,8 @@
+{
+  "groups": [
+    { "category": "Editing & Post-Production", "skills": ["Video Editing", "Post-Production", "Colour Grading"] },
+    { "category": "Motion Graphics & Visual Design", "skills": [] },
+    { "category": "Storytelling & Media Production", "skills": ["Visual Storytelling", "Media Production"] },
+    { "category": "Technical Skills", "skills": [] }
+  ]
+}
