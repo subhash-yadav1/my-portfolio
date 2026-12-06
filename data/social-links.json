@@ -1,5 +1,6 @@
 [
-  { "label": "Instagram", "url": "https://www.instagram.com/subhash_______yadav/" },
-  { "label": "Facebook", "url": "https://www.facebook.com/0subhashyadav0" },
-  { "label": "X", "url": "https://twitter.com/subhash_yadav3" }
+  {
+    "label": "X",
+    "url": "https://twitter.com/subhash_yadav3"
+  }
 ]
