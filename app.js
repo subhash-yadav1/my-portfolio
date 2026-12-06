@@ -4,6 +4,7 @@ const DATA_FILES = {
   site: "/data/site.json",
   profile: "/data/profile.json",
   projects: "/data/projects.json",
+  filmmaking: "/data/filmmaking.json",
   showreels: "/data/showreels.json",
   podcasts: "/data/podcasts.json",
   experience: "/data/experience.json",
@@ -295,6 +296,109 @@ function renderShowreels(records) {
   placeholder.hidden = container.childElementCount > 0;
 }
 
+function creditText(value) {
+  if (Array.isArray(value)) return value.map(text).filter(Boolean).join(", ");
+  return text(value);
+}
+
+function renderFilmmaking(records) {
+  const container = one("#filmmaking-grid");
+  const empty = one("#filmmaking-empty");
+  if (!container || !empty) return;
+  if (!Array.isArray(records)) {
+    console.warn("filmmaking must contain a JSON array. This section was skipped.");
+    return;
+  }
+
+  const seen = new Set();
+  const entries = records.filter((entry) => {
+    if (!entry || typeof entry !== "object" || Array.isArray(entry)) return false;
+    const id = text(entry.id);
+    const title = text(entry.title);
+    const projectType = text(entry.projectType || entry.type);
+    if (!id || !/^[\w-]+$/.test(id) || seen.has(id) || !title || !projectType) return false;
+    seen.add(id);
+    return true;
+  });
+
+  [...entries]
+    .sort((left, right) => Number(Boolean(right.featured)) - Number(Boolean(left.featured)))
+    .forEach((entry, index) => {
+      const title = text(entry.title);
+      const card = makeElement("article", "film-card");
+      const figure = makeElement("figure", "film-card__figure");
+      const poster = validWebUrl(entry.poster || entry.thumbnail || "");
+      const fallback = makeElement("div", "film-card__poster-placeholder");
+      fallback.setAttribute("aria-hidden", "true");
+      fallback.append(
+        makeElement("span", "film-card__index", String(index + 1).padStart(2, "0")),
+        makeElement("span", "film-card__poster-title", title),
+        makeElement("span", "film-card__poster-note", "Poster / still pending")
+      );
+
+      if (poster) {
+        const image = makeElement("img");
+        image.src = poster;
+        image.alt = text(entry.posterAlt) || `Poster or still for ${title}`;
+        image.loading = "lazy";
+        image.decoding = "async";
+        image.addEventListener("error", () => {
+          image.remove();
+          fallback.hidden = false;
+        }, { once: true });
+        figure.append(image);
+        fallback.hidden = true;
+      }
+      figure.append(fallback);
+
+      const videoUrl = validWebUrl(entry.videoUrl || "");
+      if (videoUrl) {
+        const details = videoDetails(videoUrl);
+        if (details.kind === "link") {
+          const link = makeElement("a", "film-card__watch", "Open project ↗");
+          link.href = details.external;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.setAttribute("aria-label", `Open ${title} project in a new tab`);
+          figure.append(link);
+        } else {
+          const button = makeElement("button", "film-card__watch", "Watch project ↗");
+          button.type = "button";
+          button.setAttribute("aria-haspopup", "dialog");
+          button.setAttribute("aria-label", `Watch ${title}`);
+          button.addEventListener("click", () => openVideo(entry, "filmmaking", title));
+          figure.append(button);
+        }
+      }
+      card.append(figure);
+
+      const type = text(entry.projectType || entry.type);
+      const year = text(entry.releaseYear);
+      const status = text(entry.productionStatus);
+      const metadata = makeElement("div", "film-card__metadata");
+      metadata.append(makeElement("span", "film-card__type", type));
+      if (year) metadata.append(makeElement("span", "film-card__year", year));
+      if (status) metadata.append(makeElement("span", "film-card__status", status));
+      card.append(metadata, makeElement("h3", "film-card__title", title));
+
+      if (text(entry.synopsis)) card.append(makeElement("p", "film-card__synopsis", text(entry.synopsis)));
+      if (text(entry.role)) {
+        const role = makeElement("p", "film-card__detail");
+        role.append(makeElement("strong", "", "My role"), document.createTextNode(` ${text(entry.role)}`));
+        card.append(role);
+      }
+      const credits = creditText(entry.credits);
+      if (credits) {
+        const creditLine = makeElement("p", "film-card__detail");
+        creditLine.append(makeElement("strong", "", "Credits"), document.createTextNode(` ${credits}`));
+        card.append(creditLine);
+      }
+      container.append(card);
+    });
+
+  empty.hidden = container.childElementCount > 0;
+}
+
 function createPlayer(details, title, ratio) {
   const container = one("#dialog-player");
   container.replaceChildren();
@@ -327,11 +431,13 @@ const dialog = one("#video-dialog");
 function openVideo(entry, kind, title) {
   const playUrl = text(entry.videoUrl) || (kind === "podcast" ? text(entry.audioUrl) || text(entry.spotifyUrl) : "");
   const details = videoDetails(playUrl);
-  one("#dialog-eyebrow").textContent = kind === "podcast" ? "Podcast episode" : kind === "showreel" ? "Showreel" : "Selected work";
+  one("#dialog-eyebrow").textContent = kind === "podcast" ? "Podcast episode" : kind === "showreel" ? "Showreel" : kind === "filmmaking" ? "Filmmaking project" : "Selected work";
   one("#dialog-title").textContent = title;
-  one("#dialog-description").textContent = text(entry.description);
+  one("#dialog-description").textContent = text(entry.synopsis || entry.description);
   const metadata = kind === "podcast"
     ? [text(entry.podcastName), text(entry.category), text(entry.episodeNumber ? `Episode ${entry.episodeNumber}` : ""), text(entry.publicationDate)].filter(Boolean)
+    : kind === "filmmaking"
+      ? [text(entry.projectType || entry.type), text(entry.role), text(entry.releaseYear), text(entry.productionStatus), creditText(entry.credits)].filter(Boolean)
     : [text(entry.category), text(entry.role), text(entry.year), ratioClass(entry.aspectRatio), ...(Array.isArray(entry.tags) ? entry.tags.map(text) : [])].filter(Boolean);
   one("#dialog-metadata").textContent = metadata.join(" · ");
   const external = one("#dialog-external");
@@ -591,7 +697,7 @@ function setupNavigation() {
 
 function setupReveals() {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
-  const revealables = all(".hero__copy, .hero__portrait, .section-heading, .media-card, .reel-card, .reel-pending, .about-intro, .detail-block, .contact-section > div");
+  const revealables = all(".hero__copy, .hero__portrait, .section-heading, .media-card, .reel-card, .reel-pending, .film-card, .filmmaking-intro, .about-intro, .detail-block, .contact-section > div");
   if (!revealables.length) return;
   document.documentElement.classList.add("motion-enhanced");
   const observer = new IntersectionObserver((entries, activeObserver) => {
@@ -617,6 +723,7 @@ async function init() {
   configureProfile(content.profile);
   renderMedia(content.projects, "#project-grid", "project", "#projects-empty", ["id", "title", "videoUrl"]);
   renderShowreels(content.showreels);
+  renderFilmmaking(content.filmmaking);
   renderMedia(content.podcasts, "#podcast-grid", "podcast", "#podcasts-empty", ["id", "videoUrl"]);
   renderExperience(content.experience);
   renderSkills(content.skills);

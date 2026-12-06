@@ -1,6 +1,6 @@
 # Subhash Yadav — Portfolio
 
-A lightweight, responsive portfolio for a video editor and post-production specialist. The site is plain HTML, CSS and JavaScript; portfolio content lives in JSON files under `data/`. No package manager, build step, database or third-party JavaScript library is required.
+A lightweight, responsive portfolio that brings together Subhash Yadav's professional identity as a video editor and post-production specialist with his creative identity as a filmmaker and visual storyteller. The site is plain HTML, CSS and JavaScript; portfolio content lives in JSON files under `data/`. No package manager, build step, database or third-party JavaScript library is required.
 
 ## Project structure
 
@@ -12,6 +12,7 @@ data/
   site.json                Site title, description, canonical URL and theme colour
   profile.json             Professional identity, bio, education, contact and CV
   projects.json            Selected editing work
+  filmmaking.json         Independent film and creative development projects
   showreels.json           Main and category-specific reels
   podcasts.json            Podcast episodes, kept separate from editing projects
   experience.json          Verified roles and timeline details
@@ -79,6 +80,33 @@ Add an object to `data/showreels.json`. The first featured reel is prioritised; 
 ```
 
 `id` and `videoUrl` are required. Additional reels can use any category. Supported links and optional fields work the same way as project entries.
+
+## Add a filmmaking project
+
+Add an object to `data/filmmaking.json`. Filmmaking entries appear in their own section, separate from commercial and other editing assignments. This file starts empty so the site does not imply that any films or credits exist before you add them.
+
+```json
+[
+  {
+    "id": "your-project-id",
+    "title": "Your verified project title",
+    "projectType": "Short film, film experiment, screenplay, or another type",
+    "synopsis": "A short, factual synopsis.",
+    "role": "Your confirmed role",
+    "poster": "/images/filmmaking/your-project-poster.jpg",
+    "posterAlt": "Describe the poster or still image",
+    "videoUrl": "https://www.youtube.com/watch?v=VIDEO_ID",
+    "releaseYear": "2026",
+    "productionStatus": "In development",
+    "credits": [],
+    "featured": false
+  }
+]
+```
+
+Only `id`, `title` and `projectType` are needed to render an entry. The synopsis, role, poster, video link, release year, production status and credits are optional. This lets you list a screenplay or a project in development before it has a video. Use the status that accurately describes the project; do not label a planned or in-development project as completed. Add credits only when confirmed. Posters and thumbnails can be site-relative paths or public HTTPS image URLs. Video links support the same YouTube, Vimeo, Google Drive and direct video formats as editing projects.
+
+The project card uses a designed placeholder when no poster is available. If the video link is empty, the card remains informational and has no playback control. Projects are sorted by `featured` first and otherwise keep their JSON order. Invalid entries and duplicate IDs are skipped.
 
 ## Add a podcast episode
 

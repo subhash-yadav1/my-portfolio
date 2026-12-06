@@ -131,6 +131,35 @@ code { padding: .15em .38em; color: #51473d; background: #e2ded4; font: 11px/1.5
 .podcast-card__links a { color: var(--accent); font-size: 10px; font-weight: 600; text-decoration: none; }
 .podcast-card__links a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
+.filmmaking-section { color: var(--white); background: #22231f; }
+.filmmaking-section .section-heading { padding-bottom: 30px; border-bottom: 1px solid #484941; }
+.filmmaking-section .eyebrow, .filmmaking-section .section-heading__aside { color: #b6b4aa; }
+.filmmaking-section .section-heading h2 { color: var(--white); }
+.filmmaking-section .accent-dot { color: #d77a58; }
+.filmmaking-intro { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin: -14px 0 37px; }
+.filmmaking-intro p { max-width: 610px; margin: 0; color: #d0cfc7; font: 20px/1.65 var(--serif); }
+.filmmaking-intro span { color: #b6b4aa; font-size: 9px; letter-spacing: .15em; white-space: nowrap; }
+.filmmaking-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); align-items: start; gap: 36px 23px; }
+.film-card { min-width: 0; }
+.film-card__figure { position: relative; aspect-ratio: 16 / 10; margin: 0; overflow: hidden; background: #34352f; }
+.film-card__figure > img { width: 100%; height: 100%; object-fit: cover; transition: transform 550ms cubic-bezier(.2,.7,.2,1), filter var(--ease); }
+.film-card__figure:hover > img { filter: brightness(.82); transform: scale(1.025); }
+.film-card__poster-placeholder { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 19px; color: var(--white); background: linear-gradient(145deg, #393a34, #242520 72%); }
+.film-card__index { align-self: end; color: #c7a99a; font-size: 10px; letter-spacing: .13em; }
+.film-card__poster-title { max-width: 80%; font: clamp(24px, 3vw, 38px)/1.08 var(--serif); }
+.film-card__poster-note { color: #b6b4aa; font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
+.film-card__watch { position: absolute; right: 14px; bottom: 14px; display: inline-flex; min-height: 38px; align-items: center; padding: 0 13px; border: 1px solid rgb(255 255 255 / 58%); color: var(--white); background: rgb(28 29 25 / 78%); font-size: 10px; text-decoration: none; cursor: pointer; transition: background var(--ease), color var(--ease); }
+.film-card__watch:hover { color: var(--ink); background: var(--white); }
+.film-card__metadata { display: flex; flex-wrap: wrap; align-items: center; gap: 9px 13px; margin-top: 17px; }
+.film-card__type { color: #e49a7c; font-size: 9px; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
+.film-card__year { color: #aaa99f; font-size: 10px; }
+.film-card__status { padding: 4px 7px; border: 1px solid #585950; color: #d0cfc7; font-size: 8px; letter-spacing: .08em; text-transform: uppercase; }
+.film-card__title { margin: 8px 0 0; font: 29px/1.15 var(--serif); }
+.film-card__synopsis { margin: 10px 0 0; color: #c1c0b8; font-size: 12px; line-height: 1.75; }
+.film-card__detail { margin: 9px 0 0; color: #aaa99f; font-size: 10px; line-height: 1.6; }
+.film-card__detail strong { margin-right: 5px; color: #e7e3d9; font-weight: 600; }
+.filmmaking-empty { margin: 0; padding: 25px 0 0; border-top: 1px solid #484941; color: #b6b4aa; font-size: 12px; }
+
 .about-section { padding-bottom: clamp(85px, 9vw, 130px); }
 .about-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 8%; align-items: end; padding-bottom: 74px; border-bottom: 1px solid var(--line); }
 .about-intro .eyebrow { margin-bottom: 14px; }
@@ -229,6 +258,7 @@ code { padding: .15em .38em; color: #51473d; background: #e2ded4; font: 11px/1.5
 .video-dialog__foot a:hover { text-decoration: underline; text-underline-offset: 3px; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .site-header :focus-visible, .contact-section :focus-visible, .showreel-section :focus-visible, .video-dialog :focus-visible { outline-color: #db8f70; }
+.filmmaking-section :focus-visible { outline-color: #e49a7c; }
 
 @media (max-width: 1000px) {
   .section-shell, .site-header { width: calc(100% - 64px); }
@@ -237,6 +267,7 @@ code { padding: .15em .38em; color: #51473d; background: #e2ded4; font: 11px/1.5
   .hero__portrait, .hero__portrait img { min-height: 420px; }
   .hero__side-note { right: -24px; }
   .podcast-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .filmmaking-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .about-details { grid-template-columns: 1fr 1fr; }
   .education-block { grid-column: 1 / -1; }
   .education-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -278,6 +309,12 @@ code { padding: .15em .38em; color: #51473d; background: #e2ded4; font: 11px/1.5
   .reel-pending h3 { font-size: 29px; }
   .podcast-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 14px; }
   .podcast-card__title { font-size: 20px; }
+  .filmmaking-intro { align-items: start; flex-direction: column; gap: 14px; margin-top: -9px; }
+  .filmmaking-intro p { font-size: 18px; }
+  .filmmaking-grid { gap: 30px 14px; }
+  .film-card__title { font-size: 25px; }
+  .film-card__poster-placeholder { padding: 13px; }
+  .film-card__watch { right: 9px; bottom: 9px; min-height: 34px; padding-inline: 10px; }
   .about-intro { grid-template-columns: 1fr; gap: 27px; padding-bottom: 44px; }
   .about-intro__body { max-width: 560px; }
   .about-details { grid-template-columns: 1fr; gap: 34px; padding-top: 34px; }
@@ -309,6 +346,7 @@ code { padding: .15em .38em; color: #51473d; background: #e2ded4; font: 11px/1.5
   .hero h1 { font-size: clamp(48px, 12.1vw, 58px); }
   .hero__actions { align-items: flex-start; flex-direction: column; gap: 15px; }
   .project-grid { grid-template-columns: 1fr; gap: 28px; }
+  .filmmaking-grid { grid-template-columns: 1fr; }
   .media-frame { aspect-ratio: 16 / 10; }
   .media-card__meta { align-items: center; flex-direction: row; }
   .media-card__title { font-size: 24px; }
