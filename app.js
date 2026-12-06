@@ -141,7 +141,7 @@ function addPoster(frame, entry, index, kind = "project") {
   fallback.setAttribute("aria-hidden", "true");
   fallback.append(makeElement("span", "media-placeholder__number", String(index + 1).padStart(2, "0")));
   const posterLabel = kind === "podcast"
-    ? text(entry.podcastName || entry.episodeTitle) || "Podcast episode · title pending"
+    ? text(entry.podcastName || entry.episodeTitle) || "Podcast episode"
     : text(entry.category || entry.title) || (kind === "showreel" ? "Showreel" : "Video edit");
   fallback.append(makeElement("span", "media-placeholder__label", posterLabel));
   frame.append(fallback);
@@ -172,7 +172,7 @@ function addVideoCard(entry, kind, index) {
   const details = videoDetails(playUrl);
   if (!details.source) return null;
 
-  const title = text(entry.title || entry.episodeTitle) || "Episode title pending";
+  const title = text(entry.title || entry.episodeTitle) || (kind === "podcast" ? "Podcast episode" : "Video edit");
   const card = makeElement("article", `media-card ${kind === "podcast" ? "podcast-card" : ""}`.trim());
   const ratio = ratioClass(entry.aspectRatio);
   const frame = makeElement("div", `media-frame ${ratio === "9:16" ? "media-frame--portrait" : ""}`.trim());
@@ -203,13 +203,12 @@ function addVideoCard(entry, kind, index) {
   if (kind === "podcast") {
     card.append(trigger);
     const episodeTitle = text(entry.episodeTitle);
-    card.append(makeElement("h3", "podcast-card__title", episodeTitle || "Episode title pending"));
+    if (episodeTitle) card.append(makeElement("h3", "podcast-card__title", episodeTitle));
     const showName = text(entry.podcastName);
     const episodeNumber = Number.isFinite(entry.episodeNumber) && entry.episodeNumber > 0 ? ` · Episode ${entry.episodeNumber}` : "";
     const category = text(entry.category);
     const detailsText = [showName, category, episodeNumber.replace(/^ · /, "")].filter(Boolean).join(" · ");
     if (detailsText) card.append(makeElement("p", "podcast-card__pending", detailsText));
-    else card.append(makeElement("p", "podcast-card__pending", "Episode details to be supplied"));
     if (text(entry.description)) card.append(makeElement("p", "media-card__description", text(entry.description)));
     const links = makeElement("div", "podcast-card__links");
     const spotify = validWebUrl(entry.spotifyUrl || "");
@@ -240,10 +239,9 @@ function addExternalLink(container, href, label) {
   container.append(link);
 }
 
-function renderMedia(records, containerSelector, kind, emptySelector, requiredFields) {
+function renderMedia(records, containerSelector, kind, requiredFields) {
   const container = one(containerSelector);
-  const empty = one(emptySelector);
-  if (!container || !empty) return [];
+  if (!container) return [];
   let entries = recordList(records, kind, kind === "podcast" ? ["id"] : requiredFields, kind !== "podcast");
   if (kind === "podcast") {
     entries = entries.filter((entry) => [entry.videoUrl, entry.audioUrl, entry.spotifyUrl].some((url) => validWebUrl(url || "")));
@@ -254,7 +252,6 @@ function renderMedia(records, containerSelector, kind, emptySelector, requiredFi
     const card = addVideoCard(entry, kind, index);
     if (card) container.append(card);
   });
-  empty.hidden = container.childElementCount > 0;
   return entries;
 }
 
@@ -268,7 +265,7 @@ function renderShowreels(records) {
     const details = videoDetails(entry.videoUrl);
     if (!details.source) return;
     const card = makeElement("article", "reel-card");
-    const title = text(entry.title) || "Showreel title pending";
+    const title = text(entry.title) || "Showreel";
     const trigger = makeElement(details.kind === "link" ? "a" : "button", "media-trigger");
     const frame = makeElement("div", "media-frame");
     addPoster(frame, entry, index, "showreel");
@@ -303,8 +300,7 @@ function creditText(value) {
 
 function renderFilmmaking(records) {
   const container = one("#filmmaking-grid");
-  const empty = one("#filmmaking-empty");
-  if (!container || !empty) return;
+  if (!container) return;
   if (!Array.isArray(records)) {
     console.warn("filmmaking must contain a JSON array. This section was skipped.");
     return;
@@ -332,8 +328,7 @@ function renderFilmmaking(records) {
       fallback.setAttribute("aria-hidden", "true");
       fallback.append(
         makeElement("span", "film-card__index", String(index + 1).padStart(2, "0")),
-        makeElement("span", "film-card__poster-title", title),
-        makeElement("span", "film-card__poster-note", "Poster / still pending")
+        makeElement("span", "film-card__poster-title", title)
       );
 
       if (poster) {
@@ -396,7 +391,6 @@ function renderFilmmaking(records) {
       container.append(card);
     });
 
-  empty.hidden = container.childElementCount > 0;
 }
 
 function createPlayer(details, title, ratio) {
@@ -463,7 +457,6 @@ dialog.addEventListener("close", () => {
 
 function renderExperience(value) {
   const list = one("#experience-list");
-  const empty = one("#experience-empty");
   if (!Array.isArray(value)) return;
   const entries = value.filter((entry) => entry && typeof entry === "object" && text(entry.title));
   entries.forEach((entry) => {
@@ -494,7 +487,6 @@ function renderExperience(value) {
     }
     list.append(item);
   });
-  empty.hidden = entries.length > 0;
 }
 
 function renderSkills(value) {
@@ -721,10 +713,10 @@ async function init() {
   const content = Object.fromEntries(keys.map((key, index) => [key, results[index]]));
   configureSite(content.site);
   configureProfile(content.profile);
-  renderMedia(content.projects, "#project-grid", "project", "#projects-empty", ["id", "title", "videoUrl"]);
+  renderMedia(content.projects, "#project-grid", "project", ["id", "title", "videoUrl"]);
   renderShowreels(content.showreels);
   renderFilmmaking(content.filmmaking);
-  renderMedia(content.podcasts, "#podcast-grid", "podcast", "#podcasts-empty", ["id", "videoUrl"]);
+  renderMedia(content.podcasts, "#podcast-grid", "podcast", ["id", "videoUrl"]);
   renderExperience(content.experience);
   renderSkills(content.skills);
   renderEducation(content.profile?.education);
