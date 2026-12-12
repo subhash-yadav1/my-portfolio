@@ -13,7 +13,6 @@ data/
   profile.json             Professional identity, bio, education, contact and CV
   projects.json            Selected editing work
   filmmaking.json         Independent film and creative development projects
-  showreels.json           Main and category-specific reels
   podcasts.json            Podcast episodes, kept separate from editing projects
   experience.json          Verified roles and timeline details
   skills.json              Skill groups; groups with no skills are hidden
@@ -61,25 +60,9 @@ Add an object to `data/projects.json`. Use a unique `id`; supported aspect ratio
 
 The gallery adapts to the number of valid entries. Invalid objects, duplicate IDs and unsafe video URLs are skipped, and missing optional fields are omitted.
 
-## Add a showreel
+## Update the color grading video
 
-Add an object to `data/showreels.json`. The first featured reel is prioritised; if the file is empty, the main-reel area clearly asks for a link.
-
-```json
-{
-  "id": "main-reel",
-  "title": "Showreel",
-  "description": "A short description of this reel.",
-  "thumbnail": "/images/showreel-cover.jpg",
-  "videoUrl": "https://vimeo.com/VIDEO_ID",
-  "platform": "Vimeo",
-  "featured": true,
-  "category": "Main",
-  "aspectRatio": "16:9"
-}
-```
-
-`id` and `videoUrl` are required. Additional reels can use any category. Supported links and optional fields work the same way as project entries.
+The Color Grading section embeds a Google Drive video directly. To replace it, update the iframe `src` in `index.html` to `https://drive.google.com/file/d/FILE_ID/preview` and update the adjacent Google Drive link to the matching share URL. Make sure the video is shared so site visitors can view and embed it.
 
 ## Add a filmmaking project
 
@@ -162,4 +145,4 @@ This is a root-based static site. Publish the repository root to the existing st
 
 ## Content status
 
-The existing editing links and podcast video links have been kept, but the original page did not provide their real project/episode titles or context. These are labeled by format or as pending until details are supplied. The main showreel, role timeline and technical software are not fabricated. See [CONTENT_REQUIREMENTS.md](CONTENT_REQUIREMENTS.md) for the specific details and assets that would complete them.
+The existing editing links and podcast video links have been kept, but the original page did not provide their real project/episode titles or context. These are labeled by format or as pending until details are supplied. The color grading video was added from the supplied Drive link; the role timeline and technical software are not fabricated. See [CONTENT_REQUIREMENTS.md](CONTENT_REQUIREMENTS.md) for the specific details and assets that would complete them.

@@ -5,7 +5,6 @@ const DATA_FILES = {
   profile: "/data/profile.json",
   projects: "/data/projects.json",
   filmmaking: "/data/filmmaking.json",
-  showreels: "/data/showreels.json",
   podcasts: "/data/podcasts.json",
   experience: "/data/experience.json",
   skills: "/data/skills.json",
@@ -142,7 +141,7 @@ function addPoster(frame, entry, index, kind = "project") {
   fallback.append(makeElement("span", "media-placeholder__number", String(index + 1).padStart(2, "0")));
   const posterLabel = kind === "podcast"
     ? text(entry.podcastName || entry.episodeTitle) || "Podcast episode · title pending"
-    : text(entry.category || entry.title) || (kind === "showreel" ? "Showreel" : "Video edit");
+    : text(entry.category || entry.title) || "Video edit";
   fallback.append(makeElement("span", "media-placeholder__label", posterLabel));
   frame.append(fallback);
 
@@ -256,44 +255,6 @@ function renderMedia(records, containerSelector, kind, emptySelector, requiredFi
   });
   empty.hidden = container.childElementCount > 0;
   return entries;
-}
-
-function renderShowreels(records) {
-  const container = one("#showreel-grid");
-  const placeholder = one("#showreel-empty");
-  const entries = recordList(records, "showreels");
-  const prioritized = [...entries].sort((left, right) => Number(Boolean(right.featured)) - Number(Boolean(left.featured)));
-
-  prioritized.forEach((entry, index) => {
-    const details = videoDetails(entry.videoUrl);
-    if (!details.source) return;
-    const card = makeElement("article", "reel-card");
-    const title = text(entry.title) || "Showreel title pending";
-    const trigger = makeElement(details.kind === "link" ? "a" : "button", "media-trigger");
-    const frame = makeElement("div", "media-frame");
-    addPoster(frame, entry, index, "showreel");
-    const play = makeElement("span", "media-play");
-    play.setAttribute("aria-hidden", "true");
-    play.textContent = "▶";
-    trigger.append(frame, play);
-    if (details.kind === "link") {
-      trigger.href = details.external;
-      trigger.target = "_blank";
-      trigger.rel = "noopener noreferrer";
-      trigger.setAttribute("aria-label", `Open ${title} on ${details.platform}`);
-    } else {
-      trigger.type = "button";
-      trigger.setAttribute("aria-haspopup", "dialog");
-      trigger.setAttribute("aria-label", `Play ${title}`);
-      trigger.addEventListener("click", () => openVideo(entry, "showreel", title));
-    }
-    card.append(trigger, makeElement("h3", "reel-card__title", title));
-    const description = text(entry.description);
-    if (description) card.append(makeElement("p", "reel-card__description", description));
-    container.append(card);
-  });
-
-  placeholder.hidden = container.childElementCount > 0;
 }
 
 function creditText(value) {
@@ -431,7 +392,7 @@ const dialog = one("#video-dialog");
 function openVideo(entry, kind, title) {
   const playUrl = text(entry.videoUrl) || (kind === "podcast" ? text(entry.audioUrl) || text(entry.spotifyUrl) : "");
   const details = videoDetails(playUrl);
-  one("#dialog-eyebrow").textContent = kind === "podcast" ? "Podcast episode" : kind === "showreel" ? "Showreel" : kind === "filmmaking" ? "Filmmaking project" : "Selected work";
+  one("#dialog-eyebrow").textContent = kind === "podcast" ? "Podcast episode" : kind === "filmmaking" ? "Filmmaking project" : "Selected work";
   one("#dialog-title").textContent = title;
   one("#dialog-description").textContent = text(entry.synopsis || entry.description);
   const metadata = kind === "podcast"
@@ -697,7 +658,7 @@ function setupNavigation() {
 
 function setupReveals() {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
-  const revealables = all(".hero__copy, .hero__portrait, .section-heading, .media-card, .reel-card, .reel-pending, .film-card, .filmmaking-intro, .about-intro, .detail-block, .contact-section > div");
+  const revealables = all(".hero__copy, .hero__portrait, .section-heading, .media-card, .color-grading-frame, .film-card, .filmmaking-intro, .about-intro, .detail-block, .contact-section > div");
   if (!revealables.length) return;
   document.documentElement.classList.add("motion-enhanced");
   const observer = new IntersectionObserver((entries, activeObserver) => {
@@ -722,7 +683,6 @@ async function init() {
   configureSite(content.site);
   configureProfile(content.profile);
   renderMedia(content.projects, "#project-grid", "project", "#projects-empty", ["id", "title", "videoUrl"]);
-  renderShowreels(content.showreels);
   renderFilmmaking(content.filmmaking);
   renderMedia(content.podcasts, "#podcast-grid", "podcast", "#podcasts-empty", ["id", "videoUrl"]);
   renderExperience(content.experience);

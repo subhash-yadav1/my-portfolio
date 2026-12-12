@@ -163,7 +163,7 @@ Build the following architecture:
 
 1. Home
 2. Selected Work
-3. Showreels
+3. Color Grading
 4. Filmmaking
 5. Podcasts
 6. About
@@ -174,7 +174,7 @@ Build the following architecture:
 
 Headline: "Editing Stories. Creating Cinema."
 
-Use the supporting introduction from the Professional Branding section. Include a professional introduction, portrait, main showreel, selected projects and contact CTA.
+Use the supporting introduction from the Professional Branding section. Include a professional introduction, portrait, color grading video, selected projects and contact CTA.
 
 ### SELECTED WORK
 
@@ -189,14 +189,10 @@ Each project must support thumbnails, titles, descriptions, video links, categor
 
 Create individual project-detail pages for important projects.
 
-### SHOWREELS
+### COLOR GRADING
 
-Create a dedicated showreel section with:
-- Main showreel.
-- Documentary reel.
-- Commercial reel.
-- Social media reel.
-- Other specialised reels.
+Create a dedicated color grading section and embed the supplied Google Drive video:
+https://drive.google.com/file/d/12GLD__TDDv83Oi7uEkmw6_lL1AwyrYaO/view?usp=sharing
 
 ### FILMMAKING
 
@@ -227,7 +223,6 @@ I want to manage all website content through JSON files.
 Create separate files for:
 - profile.json
 - projects.json
-- showreels.json
 - filmmaking.json
 - podcasts.json
 - experience.json
@@ -287,7 +282,7 @@ Complete the audit, implement the redesign, clean up obsolete code, validate JSO
 
 Create CONTENT_REQUIREMENTS.md listing all images, videos, information and other assets I need to provide.
 
-Create README.md explaining how to update projects, showreels, podcasts and filmmaking entries through JSON.
+Create README.md explaining how to update projects, podcasts and filmmaking entries through JSON, and how to replace the color grading video link.
 
 If information is missing, use clearly identified placeholders instead of inventing facts.
 
