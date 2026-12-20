@@ -185,7 +185,7 @@ code { padding: .15em .38em; color: #51473d; background: #e2ded4; font: 11px/1.5
 .tools-section { margin-top: 49px; padding-top: 31px; border-top: 1px solid var(--line); }
 .tools-section__heading .eyebrow { margin-bottom: 9px; }
 .tools-section__heading h3 { margin: 0; font: 34px/1.2 var(--serif); }
-.tools-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 13px; margin: 24px 0 0; padding: 0; list-style: none; }
+.tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 13px; margin: 24px 0 0; padding: 0; list-style: none; }
 .tool-card { display: flex; min-width: 0; min-height: 128px; flex-direction: column; justify-content: space-between; gap: 15px; padding: 17px; border: 1px solid var(--line); background: rgb(248 246 240 / 72%); }
 .tool-card__logo { display: block; width: 46px; height: 46px; overflow: visible; }
 .tool-card__logo--canva { width: 62px; }
