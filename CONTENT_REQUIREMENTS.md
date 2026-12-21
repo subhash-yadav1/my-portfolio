@@ -20,7 +20,7 @@ The site works with its current content. The items below will replace clearly ma
 | Professional biography | Any corrections or additions to the supplied title, experience summary, approach, location and education | Plain text | Homepage and About section | Current content uses the brief; corrections are optional |
 | Contact email | Confirm the correct current address | Plain text email address | Contact section and reply path for the existing contact form | Please verify: the homepage listed `subahsh28736@gmail.com`, while an unrelated old page listed `subhash.com.np@gmail.com`; the homepage address is currently displayed |
 | LinkedIn and other social URLs | Exact public profile URLs; confirm existing Instagram, Facebook and X links if they should remain | HTTPS URLs | Contact section | Instagram, Facebook and X are carried over from the old homepage; LinkedIn was omitted because the old pages contain conflicting profile URLs |
-| CV | Current version to replace `images/my-cv.pdf` if needed | PDF, accessible text preferred | View CV link | Optional; the existing PDF is linked |
+| CV | Current version to replace `images/Subhash-Yadav-cv.pdf` if needed | PDF, accessible text preferred | View CV link | Optional; the existing PDF is linked |
 | Software and technical tools | Exact products/features you use and are comfortable listing | Plain text; no rating or percentage needed | Skills section | Optional; no unverified software names are currently shown |
 
 ### Current media IDs
